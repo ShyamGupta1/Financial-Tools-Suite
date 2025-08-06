@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: financial-tools-service
+  namespace: financial-tools
+  labels:
+    app: financial-tools
+spec:
+  selector:
+    app: financial-tools # Matches the label in your deployment
+  ports:
+    - protocol: TCP
+      port: 80 # Port exposed by the service
+      targetPort: 3000 # The port your Next.js app runs on inside the container
+  type: ClusterIP # Use ClusterIP for internal service, Ingress will expose it

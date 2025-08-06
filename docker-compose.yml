@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  financial-tools:
+    image: shyamgupta1/financial-tools-suite-fs:latest
+    container_name: financial-tools-app
+    ports:
+      - "3000:3000"  # Map host port 3000 to container port 3000
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Optional: Add resource limits (similar to Kubernetes)
+    deploy:
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M

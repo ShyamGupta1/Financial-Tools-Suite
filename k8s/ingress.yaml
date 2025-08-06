@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: financial-tools-ingress
+  namespace: financial-tools
+  annotations:
+    # Use 'gce' for Google Cloud Load Balancer Ingress controller
+    kubernetes.io/ingress.class: "gce"
+    # For Google-managed SSL certificates, use this annotation.
+    # Replace 'your-managed-certificate-name' with the name of your ManagedCertificate resource.
+    # networking.gke.io/managed-certificates: "your-managed-certificate-name"
+    # If you are using cert-manager with a custom issuer, you might still use:
+    # cert-manager.io/cluster-issuer: "letsencrypt-prod" # Or your issuer name
+spec:
+  # Use 'gce' as the ingressClassName for Google Cloud Load Balancer
+  ingressClassName: gce
+  tls: # This section is for HTTPS. Remove if not using SSL or using Google-managed certificates.
+  - hosts:
+    - your-domain.com # Replace with your actual domain
+    secretName: financial-tools-tls # This secret would typically be created by cert-manager or manually
+  rules:
+  - host: your-domain.com # Replace with your actual domain
+    http:
+      paths:
+      - path: /
+        pathType: Prefix # Use Prefix to match / and all sub-paths
+        backend:
+          service:
+            name: financial-tools-service
+            port:
+              number: 80 # Service port
